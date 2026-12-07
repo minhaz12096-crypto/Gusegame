@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" data-mak-report="document">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Round Guys · the story</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@100..900&family=JetBrains+Mono:wght@400..700&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0c;
+  --surface-1: rgba(255, 255, 255, 0.03);
+  --surface-2: rgba(255, 255, 255, 0.055);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --text: #ececf1;
+  --text-bright: #ffffff;
+  --text-dim: #9a9aa6;
+  --text-muted: #5c5c68;
+  --pink: #f0a0b0;
+  --purple: #b794f4;
+  --green: #6ee7a0;
+  --amber: #eab56e;
+  --blue: #7eb8ff;
+  --red: #f48080;
+  --edge: linear-gradient(135deg, rgba(240,160,176,0.38), rgba(183,148,244,0.22) 45%, rgba(255,255,255,0.07) 80%);
+  --card-glass: linear-gradient(160deg, rgba(24,24,30,0.82), rgba(15,15,19,0.82));
+  --radius-sm: 7px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg); color: var(--text);
+  padding: 32px 24px; line-height: 1.5;
+}
+/* Aura — soft pink/purple pools of light behind everything */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(520px 420px at 12% -4%, rgba(240,160,176,0.07), transparent 65%),
+    radial-gradient(720px 560px at 96% 104%, rgba(183,148,244,0.055), transparent 65%);
+}
+.container { max-width: 1200px; margin: 0 auto; }
+
+/* Typography */
+h1 { font-family: var(--font-display); font-size: 1.7rem; margin-bottom: 4px; color: var(--text-bright); font-weight: 560; letter-spacing: 0.2px; }
+h2 { font-family: var(--font-display); color: var(--text-bright); font-size: 1.2rem; margin: 32px 0 12px; font-weight: 540; border-bottom: 1px solid var(--hairline); padding-bottom: 8px; }
+h3 { color: var(--text); font-size: 0.95rem; margin: 16px 0 8px; font-weight: 500; }
+h4 { color: #c0c0c8; font-size: 0.85rem; margin: 12px 0 6px; font-weight: 500; }
+p { margin-bottom: 8px; font-size: 0.9rem; }
+ul, ol { margin: 6px 0 12px 22px; font-size: 0.9rem; }
+li { margin-bottom: 4px; }
+a { color: var(--pink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: var(--font-mono); font-size: 0.82rem; background: #141417; padding: 1px 6px; border-radius: 3px; color: var(--amber); }
+em { color: #c0c0c8; font-style: italic; }
+strong { color: var(--text-bright); }
+::selection { background: rgba(240,160,176,0.3); }
+.meta, .subtitle { color: var(--text-dim); font-size: 0.82rem; margin-bottom: 20px; }
+
+/* Design-system card — glass + pink→purple gradient edge */
+.mak-card {
+  border: 1px solid transparent; border-radius: var(--radius-lg);
+  background: var(--card-glass) padding-box, var(--edge) border-box;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.4), 0 0 28px rgba(240,160,176,0.07);
+  padding: 18px 20px; margin: 16px 0;
+}
+.mak-card > h2, .mak-card > h3 { border: 0; padding: 0; margin: 0 0 10px; font-family: var(--font-display); color: var(--text-bright); }
+.mak-card .eyebrow { margin-bottom: 6px; }
+
+/* KPI cards */
+.kpi-grid, .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 24px; }
+@media (max-width: 700px) { .kpi-grid, .kpis { grid-template-columns: repeat(2, 1fr); } }
+.kpi {
+  background: var(--surface-1); border: 1px solid var(--hairline); border-radius: var(--radius);
+  padding: 16px; text-align: center;
+}
+.kpi-value { font-family: var(--font-display); font-size: 1.55rem; font-weight: 600; color: var(--text-bright); }
+.kpi-label { font-size: 0.72rem; color: var(--text-dim); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+.kpi-green .kpi-value { color: var(--green); }
+.kpi-blue .kpi-value { color: var(--blue); }
+.kpi-yellow .kpi-value { color: var(--amber); }
+
+/* Sections */
+.section { margin-bottom: 28px; }
+.section-label {
+  font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1.6px;
+  color: var(--text-muted); margin: 24px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--hairline);
+}
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin-top: 8px; margin-bottom: 16px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.82rem; }
+th { color: var(--text-muted); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500; }
+td { color: #b4b4be; }
+td.num, th.num { text-align: right; }
+tr:hover { background: rgba(255,255,255,0.02); }
+
+/* Bar charts in tables */
+.bar-bg { background: #1e1e22; border-radius: 3px; height: 6px; overflow: hidden; }
+.bar-fill { background: linear-gradient(90deg, var(--pink), var(--purple)); height: 100%; border-radius: 3px; }
+
+/* Cards */
+.card, .obj-card, .video-card {
+  background: var(--surface-1); border: 1px solid var(--hairline);
+  border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
+}
+.card.approved, .obj-card.approved { border-color: #3a6a3a; }
+.card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.card-num {
+  background: rgba(240,160,176,0.12); color: var(--pink);
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.75rem; flex-shrink: 0;
+}
+.card-title, .video-title { font-size: 0.95rem; font-weight: 500; color: var(--text-bright); }
+.card-category {
+  display: inline-block; background: #111114; border: 1px solid var(--hairline);
+  color: var(--purple); padding: 1px 7px; border-radius: 12px; font-size: 0.62rem;
+}
+.card-desc, .desc { color: var(--text-dim); font-size: 0.82rem; margin-top: 4px; }
+
+/* Status badges */
+.status, .badge {
+  display: inline-block; padding: 1px 7px; border-radius: 4px;
+  font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px;
+}
+.status.final, .badge-hot { background: rgba(110,231,160,0.1); color: var(--green); }
+.status.edit { background: rgba(234,181,110,0.1); color: var(--amber); }
+.status.regen, .badge-new { background: rgba(183,148,244,0.1); color: var(--purple); }
+.badge-boosted { background: rgba(240,160,176,0.1); color: var(--pink); }
+
+/* Engagement indicators */
+.engagement-high { color: var(--green); }
+.engagement-mid { color: var(--amber); }
+.engagement-low { color: var(--text-dim); }
+
+/* Image variants grid */
+.variants { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.variants.two { grid-template-columns: repeat(2, 1fr); }
+.variants.one { grid-template-columns: 1fr; max-width: 380px; }
+@media (max-width: 900px) { .variants, .variants.two { grid-template-columns: 1fr; } }
+.variant {
+  background: #111114; border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm); overflow: hidden;
+}
+.var-label {
+  background: #1e1e22; color: #b4b4be;
+  padding: 4px 10px; font-weight: 500; font-size: 0.75rem;
+}
+.var-label.before { background: #1e1214; color: var(--red); }
+.var-label.after { background: #121e14; color: var(--green); }
+.variant img { width: 100%; display: block; }
+.img-error { padding: 24px; text-align: center; color: var(--red); background: #14101a; font-size: 0.78rem; }
+.prompt-text, .prompt-hint {
+  padding: 8px 10px; font-size: 0.66rem; color: var(--text-muted);
+  font-family: var(--font-mono);
+  border-top: 1px solid #1e1e22; max-height: 56px; overflow-y: auto; line-height: 1.35;
+}
+
+/* Steps chain dots */
+.steps-chain { display: flex; gap: 3px; margin-top: 6px; }
+.step-dot { width: 6px; height: 6px; border-radius: 50%; background: #2a2a2e; }
+.step-dot.done { background: var(--green); }
+
+/* Tags */
+.tag-list, .queries { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.tag, .query-tag {
+  background: #111114; border: 1px solid var(--hairline);
+  padding: 1px 7px; border-radius: 4px; font-size: 0.68rem; color: var(--green);
+}
+.tests h4 { color: var(--pink); font-size: 0.7rem; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+/* Video card specifics */
+.video-channel { color: var(--text-muted); font-size: 0.75rem; }
+.video-terms { margin-top: 6px; }
+.thumb { border-radius: 4px; max-width: 100%; }
+.eyebrow { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+
+/* Stats row */
+.stats { display: flex; gap: 16px; margin: 6px 0; }
+.stat { font-size: 0.82rem; }
+.stat-label { color: var(--text-muted); font-size: 0.68rem; }
+
+/* Grid layouts */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+@media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+
+/* Hero section */
+.hero { background: var(--surface-1); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 18px; margin-bottom: 20px; }
+
+/* Summary / rationale boxes */
+.summary, .rationale { background: var(--surface-1); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
+.summary h2, .rationale h2 { color: var(--pink); font-size: 1rem; margin-bottom: 8px; border: 0; padding: 0; }
+.rationale ul { padding-left: 16px; color: var(--text-dim); }
+.rationale li { margin-bottom: 3px; font-size: 0.85rem; }
+.rationale li strong { color: var(--text); }
+.prev-note { color: var(--amber); font-size: 0.68rem; margin-top: 4px; }
+
+/* Verdict / TL;DR block */
+.verdict {
+  background: linear-gradient(135deg, rgba(28,42,28,0.75), rgba(24,24,27,0.75));
+  border: 1px solid #3a6a3a; border-radius: var(--radius-lg); padding: 20px; margin: 20px 0 30px;
+  box-shadow: 0 0 28px rgba(110,231,160,0.06);
+}
+.verdict h2 { border: 0; padding: 0; margin: 0 0 12px; color: var(--green); font-size: 1.1rem; }
+.verdict p { margin-bottom: 10px; font-size: 0.93rem; }
+.verdict ul { margin: 6px 0 10px 22px; font-size: 0.9rem; }
+.verdict li { margin-bottom: 4px; }
+.verdict .win { color: var(--green); font-weight: 600; }
+.verdict .lose { color: var(--red); font-weight: 600; }
+.verdict .info { color: var(--blue); font-weight: 600; }
+
+/* Callouts */
+.callout { background: #161620; border: 1px solid #2a2a3e; border-left: 3px solid var(--blue); border-radius: var(--radius-sm); padding: 14px 16px; margin: 12px 0; font-size: 0.88rem; color: #c4c4cc; }
+.callout strong { color: var(--text-bright); }
+.callout.warn { border-left-color: var(--amber); }
+.callout.bad { border-left-color: var(--red); }
+
+/* Title-variant cards */
+.title-card { background: var(--surface-1); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; }
+.title-card.rec { border-color: #3a6a3a; background: linear-gradient(135deg, rgba(22,35,26,0.7), rgba(24,24,27,0.7)); }
+.title-card .tnum { display: inline-block; background: rgba(110,231,160,0.12); color: var(--green); width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 50%; font-weight: 700; font-size: 0.75rem; margin-right: 10px; vertical-align: middle; }
+.title-card .ttext { font-size: 1rem; color: var(--text-bright); font-weight: 500; }
+.title-card .tpat { display: inline-block; background: #141417; color: var(--amber); padding: 1px 6px; border-radius: 3px; font-size: 0.7rem; font-family: var(--font-mono); margin-left: 8px; vertical-align: middle; }
+.title-card .trat { font-size: 0.78rem; color: var(--text-dim); margin-top: 6px; margin-left: 34px; }
+.title-card.rec .tnum { background: rgba(110,231,160,0.25); color: var(--green); }
+
+/* Check marks */
+.check { color: var(--green); }
+
+/* Footer */
+.footer { text-align: center; color: #3a3a40; margin-top: 28px; font-size: 0.72rem; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.09); border-radius: 4px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background-color: rgba(255,255,255,0.18); }
+</style>
+<style>/* Mr. Mak report system. Source shared by existing reports and report_style.py. */
+:root{--mak-bg:#101115;--mak-surface:#18191f;--mak-border:#ffffff13;--mak-text:#d3d0d9;--mak-muted:#a29baa;--mak-accent:#f0a0b0;--mak-font:Inter,'Segoe UI',system-ui,sans-serif}
+html[data-mak-report]{background:#101115;color-scheme:dark}
+html[data-mak-report],html[data-mak-report] *{scrollbar-color:#514c59 #111217;scrollbar-width:thin}
+html[data-mak-report] ::-webkit-scrollbar{width:8px;height:8px}
+html[data-mak-report] ::-webkit-scrollbar-track,html[data-mak-report] ::-webkit-scrollbar-corner{background:#111217}
+html[data-mak-report] ::-webkit-scrollbar-thumb{background:#514c59;border-radius:6px;border:2px solid #111217}
+html[data-mak-report] body{--bg:var(--mak-bg);--card:var(--mak-surface);--card2:#1e1f27;--border:var(--mak-border);--text:var(--mak-text);--text-dim:var(--mak-muted);--text-muted:#938b9d;--muted:var(--mak-muted);--accent:var(--mak-accent);--blue:var(--mak-accent);--font-display:var(--mak-font);font-family:var(--mak-font);background-color:var(--mak-bg);color:var(--mak-text)}
+html[data-mak-report=document] body{padding:clamp(24px,4vw,52px) clamp(20px,4vw,54px) 72px;line-height:1.75;min-height:100vh;margin:0;overflow-x:hidden}
+html[data-mak-report=document] body::before{opacity:.45}
+html[data-mak-report=document] body{background-image:radial-gradient(800px 450px at 0 0,#f0a0b005,transparent)}
+html[data-mak-report=document] body>main:not(.container){max-width:1120px;margin:0 auto;padding:0}
+html[data-mak-report=document] main>:is(header,section,figure){background-color:var(--mak-surface);border-color:var(--mak-border);border-radius:12px}
+html[data-mak-report=document] .stats>div{background:#ffffff04;border:1px solid var(--mak-border);border-radius:10px}
+html[data-mak-report=document] strong{color:#eee8f1}
+html[data-mak-report=document] :is(.container,.wrap){max-width:1120px;margin-inline:auto;padding:0}
+html[data-mak-report=document] h1{font:600 clamp(27px,3vw,38px)/1.18 var(--mak-font);letter-spacing:-.035em;color:#f5f1f6;margin:0 0 14px;max-width:36ch}
+html[data-mak-report=document] h2{font:600 clamp(20px,2vw,25px)/1.4 var(--mak-font);letter-spacing:-.02em;color:#eee8f0;margin:38px 0 18px;border-color:var(--mak-border);padding-bottom:12px}
+html[data-mak-report=document] h3{font:600 17px/1.5 var(--mak-font);color:#e6e0eb;margin-top:22px}
+html[data-mak-report=document] :is(p,li){line-height:1.8}
+html[data-mak-report=document] :is(.meta,.subtitle,.sub){color:var(--mak-muted);font-size:13px;line-height:1.8;margin-bottom:28px}
+html[data-mak-report=document] :is(.card,.mak-card,.verdict,.variant,.title-card,.kpi){border-radius:12px;border-color:var(--mak-border);box-shadow:none;background-color:var(--mak-surface)}
+html[data-mak-report=document] .mak-card{background:linear-gradient(135deg,#1d1a22,#16171d);border:1px solid #f0a0b020}
+html[data-mak-report=document] :is(.card,.mak-card)>:is(h2,h3):first-child{margin-top:0}
+html[data-mak-report=document] table{border-color:var(--mak-border);font-size:13px;width:100%;max-width:100%;min-width:0;border-collapse:collapse;display:block;overflow-x:auto}
+html[data-mak-report=document] :is(th,td){padding:12px 14px;line-height:1.65;border-color:var(--mak-border);overflow-wrap:anywhere}
+html[data-mak-report=document] th{color:#bcb2c4;background:#ffffff04;font-weight:600;white-space:nowrap}
+html[data-mak-report=document] :is(pre,.flow){max-width:100%;overflow:auto;border-radius:9px;border-color:var(--mak-border);background:#0c0d11;line-height:1.75}
+html[data-mak-report=document] code{color:#dcc8d2;overflow-wrap:anywhere}
+html[data-mak-report] a{color:var(--mak-accent);text-underline-offset:3px}
+html[data-mak-report] :is(a,button,[tabindex]):focus-visible{outline:2px solid var(--mak-accent);outline-offset:4px}
+html[data-mak-report=document] img{max-width:100%;height:auto}
+html[data-mak-report] img[data-mak-zoom]{cursor:zoom-in}
+html[data-mak-report=document] :is(.gallery,.grid-2,.grid-3,.grid-4){gap:18px}
+@media(max-width:680px){html[data-mak-report=document] :is(.grid-2,.grid-3,.grid-4,.gallery){grid-template-columns:1fr}html[data-mak-report=document] table{display:block;overflow-x:auto}html[data-mak-report=document] :is(.kpi-grid,.kpis){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Dialog is in the browser top layer; report styles cannot hide its controls. */
+dialog.mak-lightbox{position:fixed;inset:0;margin:auto;width:calc(100vw - 28px);height:calc(100vh - 28px);max-width:none;max-height:none;padding:0;border:1px solid #ffffff28;border-radius:14px;background:#0c0d11;color:#e5dfeb;box-shadow:0 24px 100px #000c;overflow:hidden;font:13px/1.5 var(--mak-font)}
+dialog.mak-lightbox::backdrop{background:#050609e6;backdrop-filter:blur(8px)}
+.mak-lightbox[open]{display:flex;flex-direction:column}.mak-lightbox .mak-lightbox-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex-shrink:0;padding:12px 16px;background:#17171e;border-bottom:1px solid #ffffff15}
+.mak-lightbox .mak-lightbox-caption{flex:1;min-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d7d1df;font:500 13px var(--mak-font)}
+.mak-lightbox .mak-lightbox-toolbar :is(button,a){display:inline-flex;align-items:center;justify-content:center;border:1px solid #ffffff1a;border-radius:7px;padding:7px 11px;background:#ffffff06;color:#eee5f0;cursor:pointer;text-decoration:none;font:500 12px var(--mak-font)}
+.mak-lightbox .mak-lightbox-stage{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:16px}
+.mak-lightbox .mak-lightbox-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border:0;border-radius:0;cursor:zoom-in}
+.mak-lightbox .mak-lightbox-stage.actual{display:block}.mak-lightbox .mak-lightbox-stage.actual img{max-width:none;max-height:none;margin:auto;cursor:zoom-out}
+.mak-lightbox .mak-lightbox-note{font-size:12px;color:#aba0b5;text-align:center;min-height:22px}
+@media(prefers-reduced-motion:reduce){html[data-mak-report] *{scroll-behavior:auto}}
+@media(max-width:600px){html[data-mak-report=document] body{padding:22px 16px 44px;font-size:15px}dialog.mak-lightbox{width:calc(100vw - 16px);height:calc(100dvh - 16px)}.mak-lightbox .mak-lightbox-toolbar{padding:9px;gap:6px}.mak-lightbox .mak-lightbox-caption{flex-basis:calc(100% - 70px)}.mak-lightbox .mak-lightbox-toolbar :is(button,a){min-height:40px;touch-action:manipulation}.mak-lightbox .mak-lightbox-stage{padding:8px}}
+</style>
+<script defer>/* Shared report image viewer: no dependencies, network calls or content rewriting. */
+(() => {
+  if (window.__makReportViewer) return;
+  window.__makReportViewer = true;
+  const ready = () => {
+    const images = () => [...document.querySelectorAll('img')].filter(image => !image.closest('.mak-lightbox'));
+    let dialog, stage, display, caption, counter, download, original, note, zoom, current = 0, restoreFocus;
+    const button = (label, action) => { const node = document.createElement('button'); node.type = 'button'; node.textContent = label; node.addEventListener('click', action); return node; };
+    const downloadUrl = url => { if (!location.pathname.startsWith('/mobile/view/')) return url; const saved = new URL(url, location.href); saved.searchParams.set('download', '1'); return saved.href; };
+    const show = image => {
+      // Embedded Overlord reports share the wiki's full-window original viewer.
+      try {
+        if (window.parent !== window && window.parent.OVERLORD_MEDIA_VIEWER) {
+          window.parent.OVERLORD_MEDIA_VIEWER.open(image);
+          return;
+        }
+      } catch { /* Standalone or cross-origin reports use the local viewer. */ }
+      if (!dialog) {
+        dialog = document.createElement('dialog'); dialog.className = 'mak-lightbox'; dialog.setAttribute('aria-label', 'Image preview');
+        const toolbar = document.createElement('div'); toolbar.className = 'mak-lightbox-toolbar';
+        caption = document.createElement('span'); caption.className = 'mak-lightbox-caption';
+        counter = document.createElement('span');
+        original = document.createElement('a'); original.target = '_blank'; original.rel = 'noreferrer'; original.textContent = 'Open original';
+        download = document.createElement('a'); download.textContent = 'Download';
+        zoom = button('100%', () => { stage.classList.toggle('actual'); zoom.textContent = stage.classList.contains('actual') ? 'Fit' : '100%'; });
+        toolbar.append(caption, counter, button('Previous', () => change(-1)), button('Next', () => change(1)), zoom, original, download, button('Close', () => dialog.close()));
+        stage = document.createElement('div'); stage.className = 'mak-lightbox-stage'; display = document.createElement('img'); stage.append(display);
+        display.addEventListener('click', () => zoom.click());
+        note = document.createElement('p'); note.className = 'mak-lightbox-note'; note.setAttribute('role', 'status');
+        display.addEventListener('error', () => { note.textContent = 'Image unavailable. Try Open original.'; });
+        dialog.append(toolbar, stage, note); document.body.append(dialog);
+        dialog.addEventListener('close', () => restoreFocus?.focus({ preventScroll: true }));
+        dialog.addEventListener('keydown', event => { if (event.key === 'ArrowRight') { event.preventDefault(); change(1); } if (event.key === 'ArrowLeft') { event.preventDefault(); change(-1); } });
+        dialog.addEventListener('click', event => { if (event.target === stage) dialog.close(); });
+      }
+      const collection = images(); current = collection.indexOf(image);
+      const url = new URL(image.dataset.mediaOriginal || image.currentSrc || image.src, image.baseURI).href;
+      const name = value => { try { return decodeURIComponent(new URL(value, location.href).pathname.split('/').pop()) || 'image'; } catch { return 'image'; } };
+      const filename = name(url);
+      caption.textContent = image.alt || filename; counter.textContent = `${current + 1} / ${collection.length}`;
+      display.src = url; display.alt = image.alt || filename; original.href = url; download.href = downloadUrl(url); download.download = filename;
+      original.textContent = 'Open original'; download.textContent = 'Download';
+      // Optimized WebP with no declared original: probe for the gitignored PNG
+      // sibling kept by workspace_optimize.py and point Download/Open at it.
+      if (!image.dataset.mediaOriginal && /\.webp$/i.test(url)) {
+        const png = url.replace(/\.webp$/i, '.png');
+        fetch(png, { method: 'HEAD' }).then(response => {
+          if (!response.ok || display.src !== url) return;
+          original.href = png; download.href = downloadUrl(png); download.download = name(png);
+          original.textContent = 'Open original PNG'; download.textContent = 'Download PNG';
+        }).catch(() => { /* Original not on this machine — keep the WebP links. */ });
+      }
+      stage.classList.remove('actual'); zoom.textContent = '100%'; note.textContent = 'Arrow keys to browse · Esc to close';
+      if (!dialog.open) { restoreFocus = image; dialog.showModal(); }
+    };
+    const change = delta => { const all = images(); if (all.length) show(all[(current + delta + all.length) % all.length]); };
+    const prepare = root => { for (const image of root.querySelectorAll('img:not([data-mak-zoom])')) { if (image.closest('.mak-lightbox')) continue; image.dataset.makZoom = 'true'; if (!image.hasAttribute('tabindex')) image.tabIndex = 0; if (!image.title) image.title = 'Open image · download available in preview'; } };
+    prepare(document);
+    new MutationObserver(records => { if (records.some(record => [...record.addedNodes].some(node => node.nodeType === 1 && !node.closest?.('.mak-lightbox')))) prepare(document); }).observe(document.body, { childList: true, subtree: true });
+    document.addEventListener('click', event => { const image = event.target.closest?.('img[data-mak-zoom]'); if (!image || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return; event.preventDefault(); event.stopImmediatePropagation(); show(image); }, true);
+    document.addEventListener('keydown', event => { if ((event.key === 'Enter' || event.key === ' ') && event.target.matches?.('img[data-mak-zoom]')) { event.preventDefault(); event.stopImmediatePropagation(); show(event.target); } }, true);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready, { once: true }); else ready();
+})();
+</script>
+</head>
+<body>
+<div class="container">
+<h1>Round Guys · the story</h1>
+<p class="meta">15-21 October 2026 · Round Guys · Free AI only, $0 paid for AI · Unreal Engine 5.8 · Prepared for Stefan Vaskevich</p>
+<style>
+.card-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.card-nav a{display:inline-flex;align-items:center;border:1px solid var(--hairline);border-radius:7px;padding:8px 12px;background:var(--surface-1);color:var(--pink);font-size:12.5px}
+.card-nav a[aria-current=page]{border-color:var(--pink);font-weight:600}
+.label{font-size:11px;letter-spacing:.06em;color:var(--pink);margin:0 0 6px;text-transform:uppercase}
+.note,figcaption{font-size:12.5px;color:var(--text-dim);line-height:1.5}
+figure{margin:0;min-width:0}figure img{width:100%;display:block;border-radius:8px;background:#08080a}
+figcaption{margin-top:6px}figcaption b{color:var(--text-bright);font-size:13.5px}
+.lead{font-size:16px;line-height:1.65;max-width:900px;color:var(--text)}
+.mak-card p{font-size:14.5px;line-height:1.65}.mak-card .big{font-size:15.5px;font-weight:650;color:var(--text-bright);margin:2px 0 8px}
+.keyart{max-width:440px;margin:0 auto 10px}.keyart img{border-radius:14px}
+.kpi-grid.six{grid-template-columns:repeat(6,1fr)}
+.hero-video video{width:100%;max-height:680px;border-radius:12px;display:block;background:#000}
+.hero-video figcaption{margin-top:8px}
+.hero-num{font-size:64px;font-weight:650;color:var(--text-bright);line-height:1.05;margin:6px 0 6px;letter-spacing:-.5px}
+.hero-sub{color:var(--text-dim);font-size:14px;line-height:1.6;max-width:980px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:14px 0 22px}
+.tile{background:var(--surface-1);border:1px solid var(--hairline);border-radius:10px;padding:14px 16px}
+.tile .v{font-size:26px;font-weight:600;color:var(--text-bright);line-height:1.15}
+.tile .l{font-size:12px;color:var(--text-dim);margin-top:4px;line-height:1.4}
+.final-note{border:1px solid rgba(240,160,176,.55);border-radius:10px;padding:12px 16px;margin:14px 0 8px;font-size:13.5px;background:var(--surface-1)}
+.grid2,.grid3,.grid4,.grid6{display:grid;gap:14px;margin:14px 0 22px}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid6{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.grid6 img{aspect-ratio:1;object-fit:contain;background:#8f8f93}.grid6 figcaption{font-size:11.5px}
+.step{font-size:11px;color:var(--pink);letter-spacing:.05em;text-transform:uppercase}
+.contain img{max-height:560px;object-fit:contain}
+.stack{display:grid;gap:22px;margin:14px 0 18px}
+.fit43 img{aspect-ratio:4/3;object-fit:contain;background:#8f8f93}.cover43 img{aspect-ratio:4/3;object-fit:cover}
+.cover43 figure.concept img{object-fit:contain;background:#9a9a9c}.tex{grid-template-columns:2fr 1fr}.plan-row{grid-template-columns:1fr 2fr}
+video{width:100%;display:block;border-radius:8px;background:#000}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:5px;padding:2px 7px;white-space:nowrap;vertical-align:1px}
+.b-ai{background:#199e7026;color:#7fe0bd;border:1px solid #199e7088}.b-fail{background:#d9592626;color:#ffb08f;border:1px solid #d9592688}
+.b-hand{background:#9085e926;color:#cfc8ff;border:1px solid #9085e988}.b-mixed{background:#c9850026;color:#ffd27a;border:1px solid #c9850088}
+/* three columns: what free AI did, where it failed, what was done by hand */
+.split3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+.split3>div{background:var(--surface-1);border:1px solid var(--hairline);border-top:3px solid var(--c);border-radius:10px;padding:14px 16px}
+html[data-mak-report] .split3 h3{margin:0 0 8px;font-size:15px;color:var(--text-bright)}.split3 ul{margin:0 0 0 18px}.split3 li{font-size:13.5px;line-height:1.5;margin:6px 0}
+/* the week as day cards */
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:14px 0 8px}
+.day{display:flex;flex-direction:column;background:var(--surface-1);border:1px solid var(--hairline);border-radius:10px;overflow:hidden;color:var(--text)}
+.day:hover{border-color:var(--pink);text-decoration:none}.day img{aspect-ratio:16/10;object-fit:cover;border-radius:0}
+.day .d{padding:9px 10px 11px}.day .n{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;color:var(--pink);background:rgba(240,160,176,.12);border-radius:4px;padding:1px 6px}
+.day b{display:block;margin:5px 0 3px;font-size:13px;color:var(--text-bright)}.day span{font-size:12px;line-height:1.45;color:var(--text-dim);display:block}
+/* acts and chapters, as in Super Mak 64 */
+.act{margin:58px 0 0}.act>.label{font-size:12px;letter-spacing:.08em}
+html[data-mak-report] .act>h2{margin:4px 0 8px;border:0;padding:0;font-size:1.65rem}.act>.intro{font-size:15px;line-height:1.65;max-width:900px;color:var(--text)}
+.chapter{margin:28px 0;padding-top:6px;border-top:1px solid var(--hairline)}
+.chapter .when{font-size:12px;color:var(--pink);letter-spacing:.05em;text-transform:uppercase;margin-top:14px}
+html[data-mak-report] .chapter h3{border:0;margin:4px 0 8px;padding:0;font-size:1.25rem;color:var(--text-bright)}
+.chapter p{font-size:14.5px;line-height:1.65;max-width:900px}
+.owner{border-left:2px solid var(--pink);padding:4px 0 4px 12px;margin:10px 0;font-size:13.5px;color:var(--text);max-width:900px}
+.owner span{color:var(--text-dim);font-size:12.5px}
+.problem{font-size:13px;margin:6px 0;color:var(--text-dim);max-width:900px}.problem b{color:var(--text)}
+.callout{border:1px solid var(--hairline);border-radius:10px;padding:14px 18px;margin:18px 0;background:var(--surface-1);max-width:980px}
+.callout h4{margin:0 0 6px;font-size:14px;color:var(--text-bright)}.callout p,.callout li{font-size:13.5px}
+/* setup: the pipeline and the agents */
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:14px 0 18px;position:relative}
+.stage{background:var(--surface-1);border:1px solid var(--hairline);border-radius:10px;padding:14px 16px;position:relative}
+.stage:not(:last-child)::after{content:'→';position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--text-dim);font-size:16px}
+.stage .t{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--pink)}.stage b{display:block;font-size:15px;color:var(--text-bright);margin:4px 0 6px}
+.stage p,.agent p{font-size:12.5px;line-height:1.5;color:var(--text-dim);margin:4px 0}.stage p strong,.agent p strong{color:var(--text);font-weight:600}
+.agents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+.agent{background:var(--surface-1);border:1px solid var(--hairline);border-left:4px solid var(--c);border-radius:10px;padding:14px 16px}
+.agent b{font-size:15px;color:var(--text-bright)}.agent .badge{float:right}
+pre.prompt,.tree{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--font-mono);font-size:12.5px;line-height:1.6;background:var(--surface-1);border:1px solid var(--hairline);border-radius:8px;padding:12px 14px;color:var(--text)}
+.tree{white-space:pre;overflow:auto}
+details{margin:14px 0}summary{cursor:pointer;font-weight:600;color:var(--text-bright)}
+.table-scroll{max-width:100%;overflow:auto}.table-scroll table{min-width:720px}td.n,th.n{text-align:right;white-space:nowrap}
+/* charts */
+.chart{margin:10px 0 8px}
+.bar-row{display:grid;grid-template-columns:minmax(150px,280px) 1fr 70px;align-items:center;gap:12px;margin:7px 0}
+.bar-row .name{font-size:13px;color:var(--text);text-align:right;line-height:1.3}.bar-track{height:18px;position:relative}
+.bar-fill{height:18px;border-radius:0 4px 4px 0;min-width:2px}.bar-fill.cut{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.5) 0 3px,transparent 3px 7px)}
+.bar-row .val{font-size:13px;color:var(--text-dim);font-variant-numeric:tabular-nums}.bar-row:hover .bar-fill,.bar-row:focus .bar-fill{filter:brightness(1.15)}
+.week{position:relative;height:166px;margin:16px 0 4px}
+.wk-base{position:absolute;left:0;right:0;top:66px;height:14px;border-radius:4px;background:repeating-linear-gradient(45deg,var(--pause) 0 5px,var(--pause2) 5px 10px)}
+.wk-seg{position:absolute;top:66px;height:14px;min-width:4px;border-radius:2px;box-shadow:0 0 0 1px var(--bg)}
+.wk-seg:hover,.wk-seg:focus{outline:2px solid var(--text-bright);z-index:3}
+.wk-day{position:absolute;top:84px;height:8px;border-left:1px solid var(--hairline)}
+.wk-mark{position:absolute;top:58px;width:2px;height:30px;background:var(--text-bright)}
+.wk-label{position:absolute;font-size:11.5px;color:var(--text-dim);white-space:nowrap;transform:translateX(-50%);line-height:1.3;text-align:center}
+.wk-label b{color:var(--text-bright);font-weight:600}.wk-label.up{top:4px}.wk-label.down{top:96px}.wk-label.down2{top:130px}
+.wk-axis{position:relative;height:16px;font-size:11px;color:var(--text-dim);margin:0 0 8px}.wk-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.legend i.hatch{background:repeating-linear-gradient(135deg,#8a8a94 0 3px,transparent 3px 6px);border:1px solid var(--hairline)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--text-dim);margin:8px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.dc-row{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:10px;margin:6px 0}.dc-day{font-size:13px;color:var(--text-dim)}
+.dc-track{position:relative;height:26px;background:var(--surface-2);border-radius:4px}
+.dc-bar{position:absolute;top:3px;height:20px;border-radius:4px;min-width:3px;box-shadow:0 0 0 2px var(--bg)}
+.dc-bar:hover,.dc-bar:focus{outline:2px solid var(--text-bright);z-index:2}.dc-bar.cut{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 3px,transparent 3px 7px)}
+.dc-axis{display:grid;grid-template-columns:64px 1fr;gap:10px;font-size:11px;color:var(--text-dim)}.dc-ticks{position:relative;height:16px}.dc-ticks span{position:absolute;transform:translateX(-50%)}
+.tip{position:fixed;pointer-events:none;background:#0d0d11;border:1px solid var(--hairline);border-radius:6px;padding:6px 9px;font-size:12px;color:#eee;display:none;z-index:50;max-width:300px}
+.viz-root{--pause:#33343c;--pause2:#26272e}
+.limits{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:14px 0 18px}
+.limit-card{background:var(--surface-1);border:1px solid var(--hairline);border-radius:10px;padding:14px 16px}
+.limit-card .t{font-size:12px;color:var(--text-dim)}.limit-card .v{font-size:24px;font-weight:600;color:var(--text-bright);margin:4px 0}.limit-card p{font-size:12.5px;color:var(--text-dim);margin:0;line-height:1.45}
+.limit-card.bit{border-color:rgba(217,89,38,.6)}
+/* generated assets */
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:14px 0 22px}
+.pair-card{background:var(--surface-1);border:1px solid var(--hairline);border-radius:10px;padding:8px}
+.pair-card .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pair-card img{aspect-ratio:4/3;object-fit:contain;border-radius:6px}
+.pair-card .two img:first-child{background:#8f8f93}.pair-card .two img:last-child{background:#363636}
+.pair-card .cap{font-size:12.5px;color:var(--text-bright);margin:7px 2px 0;font-weight:600}.pair-card .cap span{display:block;font-weight:400;color:var(--text-dim);font-size:11.5px;margin-top:2px}
+.pair-card .none{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border:1px dashed var(--hairline);border-radius:6px;font-size:11.5px;color:var(--text-dim);text-align:center;padding:6px}
+.lineup img{border-radius:10px;background:#363636}
+h2,h3{scroll-margin-top:12px}
+.toc{margin:16px 0 26px;padding:12px 18px;border:1px solid var(--hairline);border-radius:9px;background:var(--surface-1)}
+.toc ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:30px}.toc li{margin:0 0 5px;break-inside:avoid;font-size:14px}
+html[data-mrmak-theme=light] .b-ai{color:#11694b}html[data-mrmak-theme=light] .b-fail{color:#9a3a12}
+html[data-mrmak-theme=light] .b-hand{color:#4b3fb0}html[data-mrmak-theme=light] .b-mixed{color:#7a5300}
+html[data-mrmak-theme=light] .viz-root{--pause:#d9d9de;--pause2:#ececf0}
+html[data-mrmak-theme=light] .tip{background:#fff;color:#222}
+@media(max-width:1000px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.stage:nth-child(2)::after{display:none}
+ .grid6{grid-template-columns:repeat(4,minmax(0,1fr))}.kpi-grid.six{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.grid2,.grid3,.split3,.agents,.pipe,.tex,.plan-row{grid-template-columns:1fr}.grid4,.grid6{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .days{grid-template-columns:repeat(2,minmax(0,1fr))}.stage::after{display:none}.hero-num{font-size:44px}.toc ol{columns:1}
+ .bar-row{grid-template-columns:110px 1fr 56px}.dc-row,.dc-axis{grid-template-columns:44px 1fr}.kpi-grid.six{grid-template-columns:repeat(2,1fr)}
+ .wk-label{font-size:10px}.wk-label.hide-sm{display:none}}
+</style><nav class="card-nav" aria-label="Round Guys pages"><a href="brief.html">The brief</a><a href="story.html" aria-current="page">The story</a><a href="numbers.html">The numbers</a><a href="assets.html">Generated assets</a></nav><div class="hero-video"><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/hero.webp" src="media/hero.mp4"></video><figcaption><b>Round Guys, the finished course</b> · the start line, the spinning discs with their sweepers, the pendulum bridges, the punch gloves, the falling tiles and the finish, cut to 53 s from the builder's gameplay recording (21 Oct, 23:26). The white runner is the player; the coloured ones are NPCs. Muted.</figcaption></figure></div><section class="mak-card result-card"><div class="label">The result</div><p class="big">A Fall Guys-style obstacle course in Unreal Engine 5.8, built in a week with free AI only and nothing paid for AI.</p><p>A round character runs, jumps and falls over, four traps knock you into a ragdoll, and ten NPC runners race the player through checkpoints to the finish. Gemini's free plan drew the concepts and two textures. Hunyuan 3D's free daily generations turned them into 3D models. DeepSeek V4.1 Flash, a free model inside the opencode agent, animated the character and then built the whole game in Unreal Engine in three days. Two other free agents tried the animations first and failed. The rig and the level layout were done by hand.</p></section><div class="tiles"><div class="tile"><div class="v">$0</div><div class="l">paid for AI: free plans, a free account and a free model</div></div><div class="tile"><div class="v">3 days</div><div class="l">for the Unreal Engine game, 19-21 Oct, by one free model</div></div><div class="tile"><div class="v">7 days</div><div class="l">from the first concept (15 Oct) to the gameplay recording (21 Oct)</div></div><div class="tile"><div class="v">16 h 12 min</div><div class="l">model working time of the three agents, from their logs</div></div><div class="tile"><div class="v">2,751</div><div class="l">model requests, ≈265 M tokens (94.6% re-read context)</div></div><div class="tile"><div class="v">2×</div><div class="l">the free limit ran out mid-task: “Free usage exceeded, subscribe to Go”</div></div><div class="tile"><div class="v">4 traps</div><div class="l">rotating platform, falling tile, punch glove, pendulum</div></div><div class="tile"><div class="v">10 NPCs</div><div class="l">racing a 48-point route through five checkpoints</div></div></div><p class="final-note"><strong>Built 22 October from the 15 screen recordings and the contractor's report.</strong> Times are the builder's clock (UTC+7). Clips are muted and cropped to the game or the viewport.</p><h2 id="who">Free AI, failures and hand work</h2><div class="split3"><div style="--c:#199e70"><h3>What free AI did</h3><ul><li>The concepts: the character, 26 props, the sky and the water (Gemini app, free plan).</li><li>3D models of the character and the props (Hunyuan 3D Studio, free daily generations).</li><li>Idle, run and jump on the character (DeepSeek V4.1 Flash Free in opencode, through the Blender MCP bridge).</li><li>The whole Unreal Engine part: the character, four traps, the ragdoll, ten NPC runners and checkpoints (DeepSeek, through the editor's MCP server and Python).</li></ul></div><div style="--c:#d95926"><h3>Where free AI failed</h3><ul><li>GPT-6 Luna on the ChatGPT free plan: four versions of the animations in an hour, “just twitching limbs”.</li><li>Gemini 3.8 Flash in Antigravity: all three clips in 12 minutes, “100% seamless” by its own report, rejected.</li><li>DeepSeek's free limit ran out twice mid-task. The pendulum waited until the next day; the last evening left no report.</li><li>NPC pathfinding on the NavMesh failed; DeepSeek laid a fixed 48-point route instead.</li></ul></div><div style="--c:#9085e9"><h3>What was done by hand</h3><ul><li>The rig: 11 bones and skin weights in Blender, about ten minutes.</li><li>The level layout: the course assembled in the editor on 21 October, 15:07-17:46.</li><li>Moving the art between tools: each concept uploaded to Hunyuan, each model downloaded and imported.</li><li>Every task, reference and verdict, and the ten NPCs placed and coloured.</li></ul></div></div><details><summary>Step by step, with the tool and plan</summary><div class="table-scroll"><table class=""><thead><tr><th>Step</th><th>Tool and plan</th><th>Who</th><th>What happened</th></tr></thead><tbody><tr><td>Character and prop concepts</td><td>Gemini app, free plan</td><td><span class="badge b-ai">Free AI</span></td><td>Worked, after steering: the first answer copied the Fall Guys characters, and it took about eight more prompts to reach an original “blue bean” in an A-pose. Props the same way.</td></tr><tr><td>3D models: the character and the props</td><td>Hunyuan 3D Studio (Tencent), “3D Generation V3.1”, free daily generations</td><td><span class="badge b-mixed">AI + hand</span></td><td>The model work is AI. The builder uploaded each concept and downloaded the result; the daily counter went from 25 to 12 during the recorded session.</td></tr><tr><td>Rig: 11 bones and skin weights</td><td>Blender 5.2.1</td><td><span class="badge b-hand">By hand</span></td><td>Placed and weight-painted by the builder in about ten minutes (20:46-20:56 on the recording clock).</td></tr><tr><td>Animation, try 1</td><td>GPT-6 Luna in Codex CLI, ChatGPT free plan</td><td><span class="badge b-fail">Failed</span></td><td>Four versions in an hour. “Right now it's just twitching limbs.” Recording named FAIL.</td></tr><tr><td>Animation, try 2</td><td>Gemini 3.8 Flash in Antigravity CLI, personal Google account</td><td><span class="badge b-fail">Failed</span></td><td>All three clips rebuilt in 12 minutes; its report called them “100% seamless”. Recording named FAIL.</td></tr><tr><td>Animation, try 3</td><td>DeepSeek V4.1 Flash Free in opencode</td><td><span class="badge b-ai">Free AI</span></td><td>Accepted after about two hours: run 16 frames, jump 43, idle 96. Recording named SUCCESS.</td></tr><tr><td>The character in Unreal Engine</td><td>DeepSeek, through the Unreal editor's MCP server and Python</td><td><span class="badge b-ai">Free AI</span></td><td>Worked after a three-hour hunt for a T-pose bug the builder spotted.</td></tr><tr><td>Four traps</td><td>DeepSeek</td><td><span class="badge b-ai">Free AI</span></td><td>Rotating platform, green tile (four rounds), punch glove, pendulum. The free limit cut the pendulum in half.</td></tr><tr><td>Level layout</td><td>Unreal Engine 5.8 editor</td><td><span class="badge b-hand">By hand</span></td><td>The builder assembled the course from the traps and props on 21 Oct, 15:07-17:46 (recording 12).</td></tr><tr><td>Sky and water textures</td><td>Gemini app, Nano Banana</td><td><span class="badge b-ai">Free AI</span></td><td>Two images, put on the sky sphere and the water.</td></tr><tr><td>NPC runners, checkpoints, respawn</td><td>DeepSeek</td><td><span class="badge b-ai">Free AI</span></td><td>Worked with a route the agent laid point by point after pathfinding failed. The builder placed the ten NPCs and picked their colours.</td></tr><tr><td>Every task, every verdict</td><td>n/a</td><td><span class="badge b-hand">By hand</span></td><td>The builder wrote each prompt, gave references and judged each result.</td></tr></tbody></table></div></details><h2 id="week">Seven days</h2><div class="days"><a class="day" href="#a1"><img src="media/concept_blue.webp" alt="" loading="lazy"><span class="d"><span class="n">DAY 1</span><b>15 Oct · Concepts</b><span>Gemini, free plan: the character and 26 props, after it first copied Fall Guys.</span></span></a><a class="day" href="#a2"><img src="media/still_hunyuan_char.webp" alt="" loading="lazy"><span class="d"><span class="n">DAY 2</span><b>16 Oct · 3D models</b><span>Hunyuan 3D Studio turns each concept into a model on its free daily generations.</span></span></a><a class="day" href="#a3"><img src="media/still_rig_done.webp" alt="" loading="lazy"><span class="d"><span class="n">DAY 3</span><b>17 Oct · Rig by hand, try 1 fails</b><span>Eleven bones in ten minutes. GPT-6 Luna's animations: FAIL.</span></span></a><a class="day" href="#a4"><img src="media/antigravity.webp" alt="" loading="lazy"><span class="d"><span class="n">DAY 4</span><b>18 Oct · Try 2 fails</b><span>Gemini 3.8 Flash in Antigravity rebuilds the clips in 12 minutes: FAIL.</span></span></a><a class="day" href="#a5"><img src="media/ue_fixed.webp" alt="" loading="lazy"><span class="d"><span class="n">DAY 5</span><b>19 Oct · DeepSeek: animation, Unreal</b><span>The clips pass, the character goes into Unreal, a T-pose takes three hours.</span></span></a><a class="day" href="#a6"><img src="media/trap_platform.webp" alt="" loading="lazy"><span class="d"><span class="n">DAY 6</span><b>20 Oct · Three traps, a limit</b><span>Platform, tile and glove. The free limit cuts the pendulum in half.</span></span></a><a class="day" href="#a8"><img src="media/still_game_discs.webp" alt="" loading="lazy"><span class="d"><span class="n">DAY 7</span><b>21 Oct · Level, NPCs, gameplay</b><span>Pendulum done, the course laid out by hand, ten NPC runners, the limit again.</span></span></a></div><p class="note">Click a day to jump to it. Dates for the concepts, the models, the rig and the level come from the Windows clock in the recordings; agent times come from their logs.</p><nav class="toc" aria-label="Acts"><strong>The build, act by act</strong><ol><li><a href="#a1">The look: Gemini, free plan</a></li><li><a href="#a2">From pictures to 3D models: Hunyuan 3D</a></li><li><a href="#a3">The rig, by hand</a></li><li><a href="#a4">Animation: two free agents fail, the third passes</a></li><li><a href="#a5">Into Unreal Engine, and a T-pose that took three hours</a></li><li><a href="#a6">Three traps in one day</a></li><li><a href="#a7">Out of free requests</a></li><li><a href="#a8">The level, by hand</a></li><li><a href="#a9">NPC runners</a></li><li><a href="#a10">The last evening</a></li><li><a href="#end">Where it stands</a></li></ol></nav><section class="act" id="a1" aria-labelledby="a1-h"><div class="label">Act 1</div><h2 id="a1-h">The look: Gemini, free plan</h2><p class="intro">15 October. The builder asked the Gemini app for characters and props in the Fall Guys style. The first answer copied the game, so the real work was steering it to something original.</p><section class="chapter" id="a1-char" aria-labelledby="a1-char-h"><div class="when">15 Oct · Gemini app, free plan</div><h3 id="a1-char-h">A Fall Guys look without Fall Guys</h3><p>The first prompt asked for four characters “in the style of the game Fall Guys”, in an A-pose, distinct from one another, and explicitly <em>not</em> copies of the real ones. Gemini drew four Fall Guys beans in costumes. The builder pushed back: “The characters you generated are copies of the characters from the game Fall Guys. You need to come up with a new design.” The next set, “Bumpy Bounce”, was original but too busy. Then came simple shapes, no headgear, a 3D look on a grey background, arms in an A-pose, no gloves, straight legs and simple fingers. About eight prompts later the result was the blue bean the whole game is built on.</p><div class="grid3"><figure class=""><img src="media/still_gemini_copies.webp" data-media-original="media/still_gemini_copies.webp" loading="lazy" alt="Try 1Four costumed Fall Guys copies."><figcaption><b>Try 1</b><br>Four costumed Fall Guys copies.</figcaption></figure><figure class=""><img src="media/still_gemini_bumpy.webp" data-media-original="media/still_gemini_bumpy.webp" loading="lazy" alt="Try 2Original, but not simple enough."><figcaption><b>Try 2</b><br>Original, but not simple enough.</figcaption></figure><figure class=""><img src="media/still_gemini_sheet.webp" data-media-original="media/still_gemini_sheet.webp" loading="lazy" alt="On the wayA concept sheet Gemini made unprompted."><figcaption><b>On the way</b><br>A concept sheet Gemini made unprompted.</figcaption></figure></div><div class="grid3"><figure class=""><img src="media/concept_blue.webp" data-media-original="concepts/Characters/Character_Blue.png" loading="lazy" alt="The accepted conceptThe blue bean in an A-pose."><figcaption><b>The accepted concept</b><br>The blue bean in an A-pose.</figcaption></figure><figure class=""><img src="media/concept_white.webp" data-media-original="concepts/Characters/Character_White.png" loading="lazy" alt="The same body in whiteThe version that went to 3D."><figcaption><b>The same body in white</b><br>The version that went to 3D.</figcaption></figure><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/gemini_chat.webp" src="media/gemini_chat.mp4"></video><figcaption><b>The steering</b><br>Each prompt and Gemini's answer, from the recording (2x).</figcaption></figure></div></section><section class="chapter" id="a1-props" aria-labelledby="a1-props-h"><div class="when">15 Oct · Gemini app, free plan</div><h3 id="a1-props-h">Props, one object at a time</h3><p>Props took the same loop. A “cube with a soft boxing glove on a pipe” came back as a whole Fall Guys scene, so the builder asked for a grey background, then a smooth pipe, then “the pipe must be straight, no button”. Some props were drawn as a group and cut out one by one (“From that image, keep only the second object”). The result was 26 prop concepts for walls, pillars, fences, discs, tiles, cushions, signs, the glove and the pendulum ball. Gemini also dressed the bean in five costumes, which were not used in the game.</p><div class="grid2"><figure class=""><img src="media/still_gemini_glove_scene.webp" data-media-original="media/still_gemini_glove_scene.webp" loading="lazy" alt="The glove prompt, first answerA full scene instead of one object."><figcaption><b>The glove prompt, first answer</b><br>A full scene instead of one object.</figcaption></figure><figure class=""><img src="media/concept_costumes.webp" data-media-original="media/concept_costumes.webp" loading="lazy" alt="Five costumes over the same bodyNot used in the game."><figcaption><b>Five costumes over the same body</b><br>Not used in the game.</figcaption></figure></div><div class="grid6"><figure class=""><img src="media/concepts/t04-punch-box.webp" data-media-original="concepts/Props/t04-punch-box.png" loading="lazy" alt="Punch box and glove"><figcaption>Punch box and glove</figcaption></figure><figure class=""><img src="media/concepts/t02-sweeper-pad.webp" data-media-original="concepts/Props/t02-sweeper-pad.png" loading="lazy" alt="Sweeper pad"><figcaption>Sweeper pad</figcaption></figure><figure class=""><img src="media/concepts/d10-turret.webp" data-media-original="concepts/Props/d10-turret.png" loading="lazy" alt="Turret"><figcaption>Turret</figcaption></figure><figure class=""><img src="media/concepts/12.webp" data-media-original="concepts/Props/12.jpg" loading="lazy" alt="Pendulum ball"><figcaption>Pendulum ball</figcaption></figure><figure class=""><img src="media/concepts/d02-porthole-wall.webp" data-media-original="concepts/Props/d02-porthole-wall.png" loading="lazy" alt="Porthole wall"><figcaption>Porthole wall</figcaption></figure><figure class=""><img src="media/concepts/d12-cloud-tree.webp" data-media-original="concepts/Props/d12-cloud-tree.png" loading="lazy" alt="Cloud tree"><figcaption>Cloud tree</figcaption></figure></div><p class="note">Six of the 26 prop concepts. All of them, each next to the model made from it, are on the <a href="assets.html">Generated assets</a> tab.</p><div class="grid2"><figure class=""><img src="media/still_gemini_limits.webp" data-media-original="media/still_gemini_limits.webp" loading="lazy" alt="Gemini&#x27;s usage page23% of the current window and 1% of the weekly limit used during the session. The upsell is AI Plus."><figcaption><b>Gemini's usage page</b><br>23% of the current window and 1% of the weekly limit used during the session. The upsell is AI Plus.</figcaption></figure><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/gemini_scroll.webp" src="media/gemini_scroll.mp4"></video><figcaption><b>The whole concept chat</b><br>Scrolled top to bottom.</figcaption></figure></div></section></section><section class="act" id="a2" aria-labelledby="a2-h"><div class="label">Act 2</div><h2 id="a2-h">From pictures to 3D models: Hunyuan 3D</h2><p class="intro">16 October. Tencent's Hunyuan 3D Studio turned each concept into a model, on its free daily allowance.</p><section class="chapter" id="a2-mesh" aria-labelledby="a2-mesh-h"><div class="when">16 Oct 18:08-18:43 · Hunyuan 3D Studio, free</div><h3 id="a2-mesh-h">One image in, one model out</h3><p>The builder uploaded a single image per object, picked “3D Generation V3.1” at 50,000 faces and downloaded the result. The character came out as a clean, smooth mesh, and the studio's texture pass coloured the props. The counter in the corner, generations left today, went from 25 to 12 during the recorded session. The studio also lists rigging and animation tools; the recordings do not show them being tried.</p><div class="grid3"><figure class=""><img src="media/still_hunyuan_char_grey.webp" data-media-original="media/still_hunyuan_char_grey.webp" loading="lazy" alt="The character, first passThe mesh before the texture pass."><figcaption><b>The character, first pass</b><br>The mesh before the texture pass.</figcaption></figure><figure class=""><img src="media/still_hunyuan_char.webp" data-media-original="media/still_hunyuan_char.webp" loading="lazy" alt="The character, texturedThe model that went to the rig."><figcaption><b>The character, textured</b><br>The model that went to the rig.</figcaption></figure><figure class=""><img src="media/still_hunyuan_fence.webp" data-media-original="media/still_hunyuan_fence.webp" loading="lazy" alt="A propThe picket fence, textured."><figcaption><b>A prop</b><br>The picket fence, textured.</figcaption></figure></div><div class="grid2"><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/hunyuan.webp" src="media/hunyuan.mp4"></video><figcaption><b>Generating</b><br>The character and a fence (viewport only, 2x).</figcaption></figure><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/asset_review.webp" src="media/asset_review.mp4"></video><figcaption><b>The builder's asset check in Blender</b><br>Every generated prop side by side. All of them are on the <a href="assets.html">Generated assets</a> tab.</figcaption></figure></div><p class="note">The interface of Hunyuan 3D Studio is in Chinese; the clips show the viewport only.</p></section></section><section class="act" id="a3" aria-labelledby="a3-h"><div class="label">Act 3</div><h2 id="a3-h">The rig, by hand</h2><p class="intro">17 October. This step used no AI. The builder rigged the character in Blender.</p><section class="chapter" id="a3-rig" aria-labelledby="a3-rig-h"><div class="when">17 Oct 20:46-20:56 · Blender 5.2.1, by hand</div><h3 id="a3-rig-h">Eleven bones in about ten minutes</h3><p>The Hunyuan mesh went into Blender. The builder placed an eleven-bone skeleton and painted the skin weights limb by limb. The recording clock runs from 20:46 to 20:56. Every animation that follows is made on this rig.</p><div class="grid3"><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/rig_bones.webp" src="media/rig_bones.mp4"></video><figcaption><b>Placing the bones</b> (8x).</figcaption></figure><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/rig_weights.webp" src="media/rig_weights.mp4"></video><figcaption><b>Painting the weights</b> (8x).</figcaption></figure><figure class=""><img src="media/still_rig_done.webp" data-media-original="media/still_rig_done.webp" loading="lazy" alt="The finished rig in Blender."><figcaption><b>The finished rig</b> in Blender.</figcaption></figure></div></section></section><section class="act" id="a4" aria-labelledby="a4-h"><div class="label">Act 4</div><h2 id="a4-h">Animation: two free agents fail, the third passes</h2><p class="intro">17-19 October. Each agent got the same goal: a looping run, a jump and an idle in the Fall Guys style, a little cartoonish but believable. The builder named each recording after the verdict.</p><section class="chapter" id="a4-luna" aria-labelledby="a4-luna-h"><div class="when">17 Oct 21:12-22:13 · GPT-6 Luna, Codex CLI 0.163, ChatGPT free plan</div><h3 id="a4-luna-h">Try 1: “just twitching limbs” <span class="badge b-fail">Failed</span></h3><p>Luna did not use the Blender bridge. It ran Blender in the background on Character.blend and saved the file, so the open window kept showing the old version until it was reloaded. The builder asked four times in an hour, and each version took one or two minutes of model time. The run went from a 16-frame stride to a 36-frame cycle after the builder supplied a Mixamo run as a reference, then to a “more playful” 32 frames. The jump went from 33 frames to 42 with squash and rebound. The whole hour used 3% of the free 30-day Codex limit.</p><p class="owner">“Right now it's just twitching limbs. The run has to be a proper one, about 30-40 frames.” <span>(builder, 21:25)</span></p><p class="owner">“Make a normal run in the style of Fall Guys.” <span>(builder, 22:06)</span></p><div class="grid2"><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/luna.webp" src="media/luna.mp4"></video><figcaption><b>Luna's last version</b> in the viewport. Recording named FAIL.</figcaption></figure><figure class=""><img src="media/still_luna_pose.webp" data-media-original="media/still_luna_pose.webp" loading="lazy" alt="A frame of Luna&#x27;s run."><figcaption><b>A frame of Luna's run.</b></figcaption></figure></div></section><section class="chapter" id="a4-anti" aria-labelledby="a4-anti-h"><div class="when">18 Oct 21:08-21:20 · Gemini 3.8 Flash (high), Antigravity CLI 1.4.2, free Google account</div><h3 id="a4-anti-h">Try 2: “100% seamless”, rejected <span class="badge b-fail">Failed</span></h3><p>Antigravity worked through the Blender MCP bridge. The first window stopped to ask for permission to run commands, so the builder restarted the task with full access. In 12 minutes and 118 model requests it rebuilt all three clips: a 48-frame idle, a 32-frame run with a 12° lean and floppy forearms, and a 48-frame looping jump. Its report called the loops “100% seamless” and the style “perfected”. The builder marked the recording FAIL. The task left 56.74% of the weekly Antigravity limit.</p><p class="owner">“All the animations must be in the style of Fall Guys: a little cartoonish, but realistic. The animations must be looped.” <span>(builder's task)</span></p><div class="grid2"><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/antigravity.webp" src="media/antigravity.mp4"></video><figcaption><b>The Antigravity version</b> in the viewport. Recording named FAIL.</figcaption></figure><figure class=""><img src="media/still_antigravity_pose.webp" data-media-original="media/still_antigravity_pose.webp" loading="lazy" alt="A frame of the Antigravity run."><figcaption><b>A frame of the Antigravity run.</b></figcaption></figure></div></section><section class="chapter" id="a4-deep" aria-labelledby="a4-deep-h"><div class="when">19 Oct 16:41-18:26 · DeepSeek V4.1 Flash Free, opencode</div><h3 id="a4-deep-h">Try 3: the clips that passed <span class="badge b-ai">Free AI</span></h3><p>DeepSeek found the Blender MCP bridge (an add-on listening on port 9876) and wrote its own client for it. It then took a different route: a generator script that solves the legs with two-bone IK, so the feet stay planted and every pose can be measured. It reworked an earlier generator from the project's animation folder and checked itself against rendered side, front and three-quarter sheets. On the way it fixed arms that splayed out (the rest pose is a 47° A-pose) and a swinging foot that rose almost to hip height. After about two hours the builder accepted the clips: a 16-frame run (three steps a second, made for 2 m/s), a 43-frame jump that starts and ends in the idle pose, and a 96-frame idle with two breaths, a weight shift and a glance. One flaw stayed in its report: the foot dips about 3 cm into the floor at the deepest jump crouch.</p><p class="owner">“How much longer will you keep making animations?” <span>(builder, 18:10)</span></p><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/deepseek_anim.webp" src="media/deepseek_anim.mp4"></video><figcaption><b>DeepSeek's session ending</b>: the accepted clips in the viewport. Recording named SUCCESS.</figcaption></figure><div class="grid3"><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/anim_run.webp" src="media/anim_run.mp4"></video><figcaption><b>Run</b>, 16 frames (DeepSeek's preview render).</figcaption></figure><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/anim_jump.webp" src="media/anim_jump.mp4"></video><figcaption><b>Jump</b>, 43 frames.</figcaption></figure><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/anim_idle.webp" src="media/anim_idle.mp4"></video><figcaption><b>Idle</b>, 96 frames.</figcaption></figure></div></section><section class="chapter" id="a4-why" aria-labelledby="a4-why-h"><div class="when">Independent benchmarks · Artificial Analysis, 22 Oct</div><h3 id="a4-why-h">Why the third try passed: the strongest free model, one tier below the flagships</h3><p>On Artificial Analysis's independent Intelligence Index, DeepSeek V4.1 Flash 1017, the build OpenCode has served for free since 19 October, scores 45. The two other free models of this build score less: Gemini 3.8 Flash (the free Antigravity account) 41 and GPT-6 Luna (the ChatGPT free plan) 38. The paid flagships are one tier higher: GPT-6 Astra 53 and Claude Opus 5.5 58. On agent workflows (AutomationBench) DeepSeek is within three points of both; on agentic coding in a terminal it has about half their score. A task of the index costs $0.26 through DeepSeek's API against $3.26 for Astra and $5.98 for Opus 5.5, and in this build it cost nothing. DeepSeek is also the only one of the five with open weights (MIT licence), so it stays free to run on your own hardware after the OpenCode offer ends.</p><div class="table-scroll"><table class=""><thead><tr><th>Artificial Analysis</th><th class=n>Claude Opus 5.5</th><th class=n>GPT-6 Astra</th><th class=n>DeepSeek V4.1 Flash 1017</th><th class=n>Gemini 3.8 Flash</th><th class=n>GPT-6 Luna</th></tr></thead><tbody><tr><td>In this build</td><td class=n>paid, not used</td><td class=n>paid, not used</td><td class=n><strong>free in opencode: passed</strong></td><td class=n>free in Antigravity: failed</td><td class=n>ChatGPT free plan: failed</td></tr><tr><td>Intelligence Index (10 evaluations)</td><td class=n>58</td><td class=n>53</td><td class=n><strong>45</strong></td><td class=n>41</td><td class=n>38</td></tr><tr><td>AutomationBench-AA: agentic workflows</td><td class=n>70%</td><td class=n>68%</td><td class=n><strong>67%</strong></td><td class=n>60%</td><td class=n>53%</td></tr><tr><td>Terminal-Bench 4.0: agentic coding in a terminal</td><td class=n>60%</td><td class=n>59%</td><td class=n><strong>34%</strong></td><td class=n>20%</td><td class=n>13%</td></tr><tr><td>Humanity's Last Exam: knowledge</td><td class=n>61%</td><td class=n>55%</td><td class=n>43%</td><td class=n>48%</td><td class=n>39%</td></tr><tr><td>Cost per index task, API price</td><td class=n>$5.98</td><td class=n>$3.26</td><td class=n><strong>$0.26</strong></td><td class=n>$1.24</td><td class=n>$0.07</td></tr><tr><td>Open weights</td><td class=n>No</td><td class=n>No</td><td class=n><strong>Yes, MIT</strong></td><td class=n>No</td><td class=n>No</td></tr></tbody></table></div><div class="stack"><figure class=""><img src="media/bench_aa_intelligence.webp" data-media-original="media/bench_aa_intelligence.webp" loading="lazy" alt="Artificial Analysis Intelligence Index: two paid flagships and the three free models of this build, screenshot of 22 October 2026. Open the live chart."><figcaption><b>Artificial Analysis Intelligence Index</b>: two paid flagships and the three free models of this build, screenshot of 22 October 2026. <a href="https://artificialanalysis.ai/models?models=claude-opus-5-5%2Cgpt-6-astra%2Cdeepseek-v4-1-flash-1017%2Cgemini-3-8-flash%2Cgpt-6-luna" target="_blank" rel="noreferrer">Open the live chart</a>.</figcaption></figure><figure class=""><img src="media/bench_aa_cost.webp" data-media-original="media/bench_aa_cost.webp" loading="lazy" alt="Intelligence against cost per task, the same five models (log scale; the faint dots are other models on the Pareto line). DeepSeek sits at $0.26 a task, an order of magnitude left of the flagships."><figcaption><b>Intelligence against cost per task</b>, the same five models (log scale; the faint dots are other models on the Pareto line). DeepSeek sits at $0.26 a task, an order of magnitude left of the flagships.</figcaption></figure></div><p class="note">Sources: Artificial Analysis comparisons of DeepSeek V4.1 Flash 1017 with <a href="https://artificialanalysis.ai/models/comparisons/deepseek-v4-1-flash-1017-vs-claude-opus-5-5" target="_blank" rel="noreferrer">Claude Opus 5.5</a>, <a href="https://artificialanalysis.ai/models/comparisons/deepseek-v4-1-flash-1017-vs-gpt-6-astra" target="_blank" rel="noreferrer">GPT-6 Astra</a>, <a href="https://artificialanalysis.ai/models/comparisons/deepseek-v4-1-flash-1017-vs-gemini-3-8-flash" target="_blank" rel="noreferrer">Gemini 3.8 Flash</a> and <a href="https://artificialanalysis.ai/models/comparisons/deepseek-v4-1-flash-1017-vs-gpt-6-luna" target="_blank" rel="noreferrer">GPT-6 Luna</a>; OpenCode on X: <a href="https://x.com/opencode/status/2110635747648909472" target="_blank" rel="noreferrer">“DeepSeek V4.1 Flash is now free in OpenCode”</a> and <a href="https://x.com/opencode/status/2112220734768779441" target="_blank" rel="noreferrer">the 1017 update in OpenCode Go and Free</a> (19 Oct). Artificial Analysis runs each model at its highest reasoning setting (Opus 5.5 at max with fallback); in this build DeepSeek ran at high and Luna at medium. The September V4.1 Flash build scores 39, so before the 19 October update Gemini 3.8 Flash (41) was ahead of it.</p></section></section><section class="act" id="a5" aria-labelledby="a5-h"><div class="label">Act 5</div><h2 id="a5-h">Into Unreal Engine, and a T-pose that took three hours</h2><p class="intro">19-20 October. The same DeepSeek, now inside an Unreal Engine 5.8 project made from the Third Person template.</p><div class="callout"><h4>How a free model drove Unreal Engine</h4><p>Unreal Engine 5.8's editor runs an MCP server on the local machine (<code>http://127.0.0.1:8000/mcp</code>) with toolsets for the scene, Blueprints and more. opencode had no MCP setup for it, so DeepSeek wrote a small PowerShell client (<code>mcp.ps1</code>) and called the server over HTTP. Where the Blueprint tools could not reach, such as animation graphs, it ran Python in the editor's own console.</p></div><section class="chapter" id="a5-in" aria-labelledby="a5-in-h"><div class="when">19 Oct 19:01-20:26 · DeepSeek</div><h3 id="a5-in-h">The mannequin replaced</h3><p>The task was to make the character playable with walk, run and idle, replace the default mannequin, and scale it to about the mannequin's waist. DeepSeek built an animation Blueprint from the template, a locomotion blend space and a scale of 0.71, and checked the mesh's facing from four sides before keeping a yaw of 270°. Then the builder pressed Play.</p><p class="owner">“You haven't hooked up the running animation… right now, the character just moves around in a T-pose.” <span>(builder, 20:39)</span></p><div class="grid2"><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/ue_tpose.webp" src="media/ue_tpose.mp4"></video><figcaption><b>The first run</b>: the character slides around in its reference pose.</figcaption></figure><figure class=""><img src="media/ue_first_walk.webp" data-media-original="media/ue_first_walk.webp" loading="lazy" alt="DeepSeek&#x27;s own test frame, walking at 250 cm/s."><figcaption><b>DeepSeek's own test frame</b>, walking at 250 cm/s.</figcaption></figure></div></section><section class="chapter" id="a5-fix" aria-labelledby="a5-fix-h"><div class="when">19 Oct 20:31 - 20 Oct 00:21 · DeepSeek</div><h3 id="a5-fix-h">Three hours to find one missing step</h3><p>Finding the cause took three hours of debug overlays, engine source and byte searches through the asset files. A blend space created from Python never builds its triangulation, so it stays at time 0 and shows the reference pose. The fix was to duplicate the template's working blend space and swap its 27 samples for the character's clips. Then the builder asked for half the speed and a jump that waits for the crouch. Walk speed went from 600 to 300 cm/s. The jump became a montage on the key press, with the physical take-off at 0.30 s, the push-off frame measured from the root bone's height, and no second jump in the air.</p><p class="owner">“Reduce the player's movement speed by half… the animation speed is fine as it is.” <span>(builder, 20 Oct 00:04)</span></p><p class="owner">“The jump must start and must match the animation.” <span>(builder)</span></p><p class="problem"><b>Problem:</b> The MCP Blueprint tools could not edit animation graphs. <b>Fix:</b> Python scripts run in the editor's console.</p><p class="problem"><b>Problem:</b> A running standalone game locks the .uasset files, so saves failed without an error. <b>Fix:</b> Close the game before saving.</p><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/ue_fixed.webp" src="media/ue_fixed.mp4"></video><figcaption><b>After the fix</b>: the run at half speed and the jump with its crouch.</figcaption></figure><div class="grid4"><figure class=""><img src="media/ue_jump_1.webp" data-media-original="media/ue_jump_1.webp" loading="lazy" alt="0.25 s after Space: the crouch."><figcaption>0.25 s after Space: the crouch.</figcaption></figure><figure class=""><img src="media/ue_jump_2.webp" data-media-original="media/ue_jump_2.webp" loading="lazy" alt="0.50 s: take-off."><figcaption>0.50 s: take-off.</figcaption></figure><figure class=""><img src="media/ue_jump_3.webp" data-media-original="media/ue_jump_3.webp" loading="lazy" alt="0.95 s: coming down."><figcaption>0.95 s: coming down.</figcaption></figure><figure class=""><img src="media/ue_jump_4.webp" data-media-original="media/ue_jump_4.webp" loading="lazy" alt="2.0 s: standing; no second jump."><figcaption>2.0 s: standing; no second jump.</figcaption></figure></div></section></section><section class="act" id="a6" aria-labelledby="a6-h"><div class="label">Act 6</div><h2 id="a6-h">Three traps in one day</h2><p class="intro">20 October. DeepSeek turned level props into Blueprints, with every setting exposed in the Details panel.</p><section class="chapter" id="a6-plat" aria-labelledby="a6-plat-h"><div class="when">20 Oct 12:33-13:39 · DeepSeek</div><h3 id="a6-plat-h">The rotating platform</h3><p>Four meshes at their exact level positions: the walls and the pipe turn on a rotating root, the base stays still, and Rotation Speed (45°/s) is in Details. It took an hour.</p><p class="owner">“Make it so that only the top part of the platform rotates.” <span>(builder)</span></p><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/trap_platform.webp" src="media/trap_platform.mp4"></video><figcaption><b>The rotating platform</b> in the standalone game.</figcaption></figure></section><section class="chapter" id="a6-tile" aria-labelledby="a6-tile-h"><div class="when">20 Oct 14:26-16:36 · DeepSeek</div><h3 id="a6-tile-h">One green tile, four times</h3><p>The tile took four rounds in two hours as the builder refined it. Round one dropped 20 cm and vanished after 2 s. Round two glowed through the material's emission, sank in 0.35 s and fell 10 m. Round three waited 2 s first. Round four sank at once and took its colour and glow strength from the Details panel. Six tiles stand in a 2 × 3 grid, and every round had to write the new values into each placed tile, or they got zeros.</p><p class="owner">“When a character steps on a tile, the tile lights up… All of these actions must occur smoothly.” <span>(builder)</span></p><div class="grid2"><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/trap_tiles.webp" src="media/trap_tiles.mp4"></video><figcaption><b>The tile</b>: glow, sink, fall.</figcaption></figure><figure class=""><img src="media/still_trap_tile_glow.webp" data-media-original="media/still_trap_tile_glow.webp" loading="lazy" alt="The glow on contact."><figcaption><b>The glow on contact.</b></figcaption></figure></div></section><section class="chapter" id="a6-rag" aria-labelledby="a6-rag-h"><div class="when">20 Oct 16:53-17:41 · DeepSeek</div><h3 id="a6-rag-h">Knocked down by the walls</h3><p>In 48 minutes the jump's landing was matched to the animation and the platform's walls started throwing the runner into a ragdoll (600 cm/s away from the wall, 250 up). Movement is blocked while it lies there and the camera still turns. It gets up by itself after 0.8 s of lying still. One thing was left open: it gets up where the capsule was, not where the body landed.</p><p class="problem"><b>Problem:</b> The placed platform ignored the Blueprint's new triggers. <b>Fix:</b> Replaced with a fresh instance at the same position.</p><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/trap_ragdoll.webp" src="media/trap_ragdoll.mp4"></video><figcaption><b>A tile drops away</b>, then the platform walls knock the runner over.</figcaption></figure></section><section class="chapter" id="a6-glove" aria-labelledby="a6-glove-h"><div class="when">20 Oct 19:34-20:27 · DeepSeek</div><h3 id="a6-glove-h">The punch glove</h3><p>The blue cube and the glove on its pipe became one Blueprint. On Play the glove pulls into the cube, then a state machine punches out, holds for 1 s, returns slowly, waits 1 s and repeats. All five settings are in Details.</p><p class="problem"><b>Problem:</b> The first create call failed: “Blueprint” was passed as the parent class. <b>Fix:</b> “Actor” as the parent.</p><p class="problem"><b>Problem:</b> Viewport captures kept returning the same old frame. <b>Fix:</b> An explicit camera transform for every capture.</p><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/trap_glove.webp" src="media/trap_glove.mp4"></video><figcaption><b>The punch glove</b>: DeepSeek's test on 20 October, then a punch in the finished game, slowed to 0.4x, and the runner getting up.</figcaption></figure></section></section><section class="act" id="a7" aria-labelledby="a7-h"><div class="label">Act 7</div><h2 id="a7-h">Out of free requests</h2><p class="intro">20-21 October. The pendulum is where the free plan showed its edge.</p><section class="chapter" id="a7-limit" aria-labelledby="a7-limit-h"><div class="when">20 Oct 22:35 - 21 Oct 12:51 · DeepSeek</div><h3 id="a7-limit-h">“Free usage exceeded, subscribe to Go”</h3><p>At 22:35 the builder gave DeepSeek the pendulum. Seventeen minutes and 77 requests later, while it was writing the event graph, opencode answered “Free usage exceeded, subscribe to Go”. It had made 892 requests that day. Three new sessions at 23:15-23:22 got no answer. At 12:16 the next day it answered again, found the Blueprint it had half built and finished the pendulum in 35 minutes. The swing height comes from Rise Height (150 cm gives 40.1°) and the peak speed from Swing Speed (90°/s), a period of about 2.8 s. A touch calls ApplyDamage, which the character already turns into a ragdoll.</p><div class="grid2"><figure class=""><img src="media/still_limit_1.webp" data-media-original="media/still_limit_1.webp" loading="lazy" alt="opencode at 22:53 on 20 October: the free limit ends mid-task."><figcaption><b>opencode at 22:53 on 20 October</b>: the free limit ends mid-task.</figcaption></figure><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/pendulum.webp" src="media/pendulum.mp4"></video><figcaption><b>The finished pendulum</b> knocking the runner down.</figcaption></figure></div></section></section><section class="act" id="a8" aria-labelledby="a8-h"><div class="label">Act 8</div><h2 id="a8-h">The level, by hand</h2><p class="intro">21 October, 15:07-17:46. With all four traps working, the builder laid out the course in the editor.</p><section class="chapter" id="a8-level" aria-labelledby="a8-level-h"><div class="when">21 Oct 15:07-17:46 · Unreal Engine 5.8, by hand</div><h3 id="a8-level-h">Assembling the course</h3><p>Recording 12 runs from a nearly empty scene, with a few props and the first disc, to the finished course. The builder placed the rotating discs first, then the soft blue pads, the glove alley on a pink strip, the pendulum bridges, the tile fields, the walls, fences and towers along the edges and the finish, tested stretches in play-in-editor along the way, and at the end put a sky sphere and the pink water around it. The clock in the recording runs for 2 h 39 min; the recording itself is cut to 51 minutes. It ends with the first run on the finished course in the standalone game.</p><p>The sky and the water are two textures the builder made in Gemini with Nano Banana. The level plan images in the Concepts/Level folder show a similar course; which tool made them is not recorded.</p><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/level_build.webp" src="media/level_build.mp4"></video><figcaption><b>The course assembled in the editor</b>, 21 Oct 15:07-17:46, from recording 12 (the editor part at 60x).</figcaption></figure><div class="grid3"><figure class=""><img src="media/still_level_start.webp" data-media-original="media/still_level_start.webp" loading="lazy" alt="15:07A few props and the first disc in an empty scene."><figcaption><b>15:07</b><br>A few props and the first disc in an empty scene.</figcaption></figure><figure class=""><img src="media/still_level_glove_pie.webp" data-media-original="media/still_level_glove_pie.webp" loading="lazy" alt="The glove alleyTested in play-in-editor."><figcaption><b>The glove alley</b><br>Tested in play-in-editor.</figcaption></figure><figure class=""><img src="media/still_level_bridges.webp" data-media-original="media/still_level_bridges.webp" loading="lazy" alt="Pendulum bridgesNarrow beams between the platforms."><figcaption><b>Pendulum bridges</b><br>Narrow beams between the platforms.</figcaption></figure></div><div class="grid2 plan-row"><figure class=""><img src="media/level_plan_top.webp" data-media-original="concepts/Level/v4-plan-top.webp" loading="lazy" alt="The plan imageFrom the Concepts/Level folder (tool not recorded)."><figcaption><b>The plan image</b><br>From the Concepts/Level folder (tool not recorded).</figcaption></figure><figure class=""><img src="media/still_level_overview.webp" data-media-original="media/still_level_overview.webp" loading="lazy" alt="17:46: the built courseWith the sky sphere and the water."><figcaption><b>17:46: the built course</b><br>With the sky sphere and the water.</figcaption></figure></div><div class="grid2"><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/level_test.webp" src="media/level_test.mp4"></video><figcaption><b>The first run</b> on the finished course, standalone game.</figcaption></figure><div class="grid2"><figure class=""><img src="media/tex_sky.webp" data-media-original="media/tex_sky.webp" loading="lazy" alt="Sky, 1600 × 800, Gemini with Nano Banana."><figcaption><b>Sky</b>, 1600 × 800, Gemini with Nano Banana.</figcaption></figure><figure class=""><img src="media/tex_water.webp" data-media-original="media/tex_water.webp" loading="lazy" alt="Pink water, 1024 × 1024."><figcaption><b>Pink water</b>, 1024 × 1024.</figcaption></figure></div></div></section></section><section class="act" id="a9" aria-labelledby="a9-h"><div class="label">Act 9</div><h2 id="a9-h">NPC runners</h2><p class="intro">21 October, 17:56-20:52. A crowd makes it Fall Guys. This was the longest task: almost three hours, 584 requests and 60 M tokens.</p><section class="chapter" id="a9-npc" aria-labelledby="a9-npc-h"><div class="when">21 Oct 17:56-20:52 · DeepSeek</div><h3 id="a9-npc-h">A route laid point by point, after pathfinding failed</h3><p>The ask was an NPC using the same character that runs the whole course from the player's start, checkpoint by checkpoint to the finish, with the NavMesh set up for small gaps. Pathfinding failed: the route points stood above the NavMesh, and with pathfinding off, straight lines led into the water. So DeepSeek laid a fixed route of 48 points along the platforms, from CP1 over five rotating discs, the bridge floats and the green cushions, round the tile trap to CP5 and the finish. Stuck for 3 s means a jump, stuck for 6 s means a teleport to the current point. A trap hit gives one second of ragdoll, then the end of the get-up clip, and the run goes on. A colour setting in Details tints each NPC, and the builder placed ten of them.</p><p class="owner">“The NPC must have run and jump animations hooked up, just like the character the player controls… The ragdoll must switch on, but after a second the NPC must get up and continue on its way.” <span>(builder, 19:27)</span></p><p class="owner">“The NPC must have the run animation, that's a must. You still haven't hooked it up.” <span>(builder, 20:01)</span></p><p class="problem"><b>Problem:</b> The NPC was invisible in the game. <b>Fix:</b> The NPC Blueprint had no skeletal mesh; the character and its animation Blueprint set on it.</p><p class="problem"><b>Problem:</b> The NPC slid along in the idle pose. <b>Fix:</b> The shared animation Blueprint played the run only under acceleration, and an AI at a steady speed has none. The run now plays whenever the ground speed is above zero.</p><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/npc_run.webp" src="media/npc_run.mp4"></video><figcaption><b>NPC runners on the course</b> (play-in-editor).</figcaption></figure><div class="grid2"><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/npc_colors.webp" src="media/npc_colors.mp4"></video><figcaption><b>Ten NPCs</b>, each tinted from the Details panel.</figcaption></figure><figure class=""><img src="media/still_npc_knock.webp" data-media-original="media/still_npc_knock.webp" loading="lazy" alt="A disc wall knocks a runner down."><figcaption><b>A disc wall knocks a runner down.</b></figcaption></figure></div></section></section><section class="act" id="a10" aria-labelledby="a10-h"><div class="label">Act 10</div><h2 id="a10-h">The last evening</h2><p class="intro">21 October, 21:02-22:15. Three small requests, and the limit again.</p><section class="chapter" id="a10-end" aria-labelledby="a10-end-h"><div class="when">21 Oct 21:02-22:15 · DeepSeek</div><h3 id="a10-end-h">Tiles that come back, checkpoints for the player</h3><p>The debug text went off the screen (218 Print String nodes switched off, 212 of them in the NPC controller). Fallen tiles now hide at the bottom and come back after 3 s, reset. A player who falls off the course goes into a ragdoll and a second later returns to the last checkpoint, and the builder asked to keep that for the player only. DeepSeek saved that change at 22:14. Less than a minute later the free limit ran out again, after 1,038 requests that day, and the evening left no report.</p><p class="owner">“When the player falls off any of the platforms… a second after the fall the player must be returned to the checkpoint they have already reached.” <span>(builder, 21:43)</span></p><div class="grid2"><figure class=""><img src="media/still_limit_2.webp" data-media-original="media/still_limit_2.webp" loading="lazy" alt="opencode at 22:15 on 21 October: the second cut."><figcaption><b>opencode at 22:15 on 21 October</b>: the second cut.</figcaption></figure><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/npc_final.webp" src="media/npc_final.mp4"></video><figcaption><b>The last evening on the course</b>: NPCs, tiles and pendulums together.</figcaption></figure></div></section></section><section class="act" id="end" aria-labelledby="end-h"><div class="label">21 October, 23:26</div><h2 id="end-h">Where it stands</h2><p class="intro">One playable course in Unreal Engine 5.8. A white player and ten coloured NPCs run from the start through spinning discs, pendulum bridges, a glove alley and a tile field to the finish, getting knocked over on the way.</p><figure class="clip "><video controls muted playsinline preload="metadata" poster="media/full_run.webp" src="media/full_run.mp4"></video><figcaption><b>The whole gameplay recording</b>, one run from start to finish (2 min 58 s, muted).</figcaption></figure><div class="grid3"><figure class=""><img src="media/still_game_discs.webp" data-media-original="media/still_game_discs.webp" loading="lazy" alt="Spinning discs."><figcaption><b>Spinning discs.</b></figcaption></figure><figure class=""><img src="media/still_game_glove.webp" data-media-original="media/still_game_glove.webp" loading="lazy" alt="The glove alley."><figcaption><b>The glove alley.</b></figcaption></figure><figure class=""><img src="media/still_game_finish.webp" data-media-original="media/still_game_finish.webp" loading="lazy" alt="At the finish."><figcaption><b>At the finish.</b></figcaption></figure></div><h3>Not there yet</h3><ul><li>The game is one course. There are no rounds, qualification, eliminations, menu or results screen. The 13 October plan had 16 contestants and three elimination rounds.</li><li>NPCs follow 48 fixed points, not the NavMesh, so another layout needs a new route. An NPC that falls into the water stays there.</li><li>The walk is the run played slower, and there is no fall clip. After a ragdoll the character gets up where the capsule was.</li><li>The NPC controller keeps about ten unconnected copies of its route logic and 212 switched-off debug prints (3.9 MB).</li></ul></section><details><summary>Sources and how to read this page</summary><ul><li>The contractor's original report is built from 16 agent reports, one session note and the Codex, Antigravity and opencode logs on the builder's PC. DeepSeek's last evening has no report; it comes from its opencode log, its chat replies and recording 13.</li><li>The builder's quotes are translated from Russian, as in the contractor's report.</li><li>Every check is the agents' own (scripted tests, numbers, screenshots). The only human verdicts are in the recording names: FAIL for Luna and Antigravity, SUCCESS for DeepSeek's animations.</li><li>The recordings are cut (the Windows clock jumps between scenes), except the rig, which runs about real time. Clips here are muted copies cropped to the game window or the viewport.</li><li>Model name: the recording file names say “DeepSeek V4 Flash Free”, while the opencode status bar in every recording reads “DeepSeek V4.1 Flash Free”. This page uses the status bar.</li><li>Not counted anywhere: a retry with GPT-5.6 Terra on 17 October and a test of a local qwen3.5:4b on 18 October, both without reports.</li></ul></details>
+</div>
+</body>
+</html>
